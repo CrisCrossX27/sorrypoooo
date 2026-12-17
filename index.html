@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>sorry mami, please forgive me:((( i love you po!</title>
+<meta name="claude:search" content="A vertical 720x1280 animated video-style page. The words I am sorry, with one highlighted I am sorry mami, fly in as streaks and snap into a 3D tulip made of tiny text, which opens into a rose-like bloom while the camera zooms into the petals. Counter and typing code panel below. Pink and green on black, like a social media reel.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Dancing+Script:wght@600&family=JetBrains+Mono&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+  #stage{position:absolute;left:50%;top:50%;width:720px;height:1280px;transform-origin:center;background:#000;color:#fff;cursor:pointer}
+  .win{position:absolute;left:20px;top:20px;width:680px;height:930px;border-radius:14px;overflow:hidden;background:#0b0307;border:1px solid #2a0f1d}
+  .bar{height:30px;background:#14060d;display:flex;align-items:center;padding:0 14px;gap:7px;font:12px 'JetBrains Mono',monospace;color:#8a6a78;position:relative}
+  .bar i{width:11px;height:11px;border-radius:50%;display:block}
+  .bar span{position:absolute;left:0;right:0;text-align:center}
+  #cv{display:block;width:680px;height:900px;position:relative}
+  #px{position:absolute;left:0;top:30px;width:680px;height:900px;image-rendering:pixelated;image-rendering:crisp-edges;opacity:.75;pointer-events:none}
+  .hud{position:absolute;left:20px;top:48px;pointer-events:none}
+  .hud b{display:block;font:600 64px 'Dancing Script','Playfair Display',Georgia,cursive;line-height:1}
+  .hud small{display:block;font:600 22px 'Dancing Script','Playfair Display',Georgia,cursive;color:#e6d0ff;margin-top:6px;line-height:1.4;text-shadow:1px 1px 0 #8a45d8,2px 2px 0 #4a1c85,0 0 14px rgba(168,85,247,.7)}
+  .hl{background:var(--hot,#ff2f7d);color:#fff;border-radius:6px;padding:1px 7px;box-shadow:0 0 18px rgba(255,47,125,.55)}
+  .big{position:absolute;left:0;right:0;bottom:26px;text-align:center;pointer-events:none;opacity:0}
+  .big b{display:inline-block;font:500 44px/1.15 'Playfair Display',serif;color:#fff;background:#ff2f7d;padding:2px 22px 6px;border-radius:14px;box-shadow:0 0 44px rgba(255,47,125,.75)}
+  .cap{position:absolute;left:0;right:0;top:975px;text-align:center;font:600 34px/1.25 'Dancing Script','Playfair Display',Georgia,cursive}
+  .code{position:absolute;left:20px;top:905px;width:680px;height:270px;border-radius:12px;background:#0d0409;border:1px solid #2a0f1d;font:15px/1.9 'JetBrains Mono',monospace;overflow:hidden}
+  .tab{padding:10px 16px 0;font-size:13px;color:#ff6f9f}
+  .tab u{display:inline-block;padding-bottom:6px;border-bottom:2px solid #ff4f86;text-decoration:none}
+  #lines{padding:10px 16px;white-space:pre}
+  .ln{color:#5d4553;display:inline-block;width:34px}
+  .k{color:#ece0e6}.p{color:#9a7c8b}.s{color:#ff5f95}
+  .cur{display:inline-block;width:8px;height:16px;background:#ffd0e0;vertical-align:middle;margin-left:1px;animation:b 1s steps(2) infinite}
+  @keyframes b{50%{opacity:0}}
+  .handle{position:absolute;left:0;right:0;top:1210px;text-align:center;font:400 17px Inter,sans-serif;color:#b99aa9}
+  .cap,.hud b{color:#f3e6ff;letter-spacing:0;text-shadow:1px 1px 0 #c9a0ff,2px 2px 0 #a96cf0,3px 3px 0 #8a45d8,4px 4px 0 #6c2eb5,6px 8px 10px rgba(0,0,0,.6),0 0 28px rgba(168,85,247,.6)}
+  .emo{text-shadow:none!important;font-style:normal;font-weight:400;letter-spacing:4px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+  .cap{transform-origin:50% 50%;animation:sway 12s ease-in-out infinite;will-change:transform}
+  .hud b{transform-origin:0 50%;animation:sway 12s ease-in-out infinite;will-change:transform}
+  .ch{display:inline-block;animation:bob 5.5s ease-in-out infinite}
+  @keyframes sway{
+    0%,100%{transform:perspective(800px) rotateY(-8deg) rotateX(3deg) translateY(0);}
+    50%{transform:perspective(800px) rotateY(8deg) rotateX(-2deg) translateY(-6px);}
+  }
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @media (prefers-reduced-motion:reduce){.cap,.hud b,.ch{animation:none}}
+  @media (pointer:coarse){.ch{animation:none}}   /* phones: skip the per-letter wiggle (100+ animated layers) */
+  #pz{position:absolute;right:34px;top:58px;display:none;pointer-events:none;background:rgba(20,6,40,.7);color:#e6d0ff;border:1px solid rgba(168,85,247,.5);border-radius:14px;padding:4px 12px;font:400 13px Inter,sans-serif}
+  #stage.paused #pz{display:block}
+  #stage.paused *{animation-play-state:paused!important}
+  #mus{position:absolute;left:50%;top:1238px;transform:translateX(-50%);background:rgba(255,47,125,.15);color:#ffd0e0;border:1px solid rgba(255,47,125,.4);border-radius:20px;padding:6px 16px;font:400 14px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="win">
+    <div class="bar"><i style="background:#ff5f6d"></i><i style="background:#ffbd44"></i><i style="background:#3ddc84"></i></div>
+    <canvas id="px" width="170" height="225"></canvas>
+    <canvas id="cv"></canvas>
+    <div class="hud"><b id="count">0</b><small>times “I’m sorry mami”</small></div>
+    
+  </div>
+  <div class="cap">sorry mami, please forgive me:(((<br>i didn’t mean na magalit ka sakin ulit.<br>Forgive me please? :(((( i love you po! <span style="text-shadow:none;font-style:normal;font-weight:400;letter-spacing:4px;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">😞💜</span><br>take my virtual flowers for you po:(</div>
+  
+  <div class="handle">@fromyourdada</div>
+  <button id="mus" type="button"></button>
+  <div id="pz">⏸ paused · tap to play</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* =====================================================================
+   ✏️  EDIT HERE  — everything you probably want to change is in this box
+   ===================================================================== */
+const CONFIG = {
+  // the tiny text that makes up the flower petals
+  SORRY_TEXT : 'I’m sorry mami',
+  // the highlighted hot-pink chip text (can be same or different)
+  MAMI_TEXT  : 'I’m sorry mami',
+
+  // top-left counter: big number + small label under it
+  COUNTER_TOTAL : 22000,
+  COUNTER_LABEL : 'times “I’m sorry mami”',
+
+  // the 4 caption lines under the video. Use <br> for a new line.
+  CAPTION_HTML :
+    'sorry mami, please forgive me:(((<br>' +
+    'i didn’t mean na magalit ka sakin ulit.<br>' +
+    'Forgive me please? :(((( i love you po! <span class="emo">😞💜</span><br>' +
+    'take my virtual flowers for you po:(',
+
+  // handle at the very bottom
+  HANDLE : '@fromyourdada',
+
+  // browser tab title
+  PAGE_TITLE : 'sorry mami, please forgive me:((( i love you po!',
+
+  // colors
+  HOT_PINK   : '#ff2f7d',   // highlight chips + glow
+  PETAL_BG   : '#5c1040',   // petal background
+  PETAL_TEXT : ['#ffa3cc','#ffd0e4','#f06aae','#fff0f6'],  // petal text colors
+  LEAF_BG    : '#0f4a30',   // leaf + stem background
+  LEAF_TEXT  : ['#7ff0b0','#4fd58a','#b6f7d0'],
+
+  // number of pixel tulips in the background (phones automatically use fewer)
+  TULIP_COUNT : 14,
+
+  // music: true = tries to autoplay (browsers may need one tap first)
+  MUSIC_ON : true,
+
+  // length of one loop in seconds (keep 16 to match the music)
+  DURATION : 16
+};
+/* ===================== end of edit zone ===================== */
+
+/* phone / tablet detection: phones get lighter graphics so everything stays smooth */
+const MOBILE = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 600;
+
+const SORRY = CONFIG.SORRY_TEXT, MAMI = CONFIG.MAMI_TEXT;
+const TOTAL = CONFIG.COUNTER_TOTAL, DURATION = CONFIG.DURATION, HOT = CONFIG.HOT_PINK;
+
+/* push the text settings into the page */
+document.title = CONFIG.PAGE_TITLE;
+document.querySelector('.hud small').textContent = CONFIG.COUNTER_LABEL;
+document.querySelector('.cap').innerHTML = CONFIG.CAPTION_HTML;
+document.querySelector('.handle').textContent = CONFIG.HANDLE;
+document.documentElement.style.setProperty('--hot', CONFIG.HOT_PINK);
+const FONT = '"Playfair Display", Georgia, "Times New Roman", serif';
+
+/* ---------- scale fixed 720x1280 stage to the window ---------- */
+const stage = document.getElementById('stage');
+let stageScale = 1, rendererReady = false, qLevel = 0, curRatio = 0;
+const QCAP = MOBILE ? [1.25, 1, .8] : [1.5, 1.25, 1, .8];       // quality steps, used if the device can't keep up
+function fit(){
+  const s = Math.min(innerWidth/720, innerHeight/1280); stageScale = s;
+  stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+  if(rendererReady) applyRatio();
+}
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); fit();
+
+/* ---------- three.js setup ---------- */
+const cv = document.getElementById('cv');
+const renderer = new THREE.WebGLRenderer({canvas:cv, antialias:!MOBILE, alpha:true, powerPreference:'high-performance'});
+/* render at the sharpness the screen can actually show (never more), within the current quality step */
+function applyRatio(){
+  const want = Math.min(QCAP[qLevel], Math.max(.75, (window.devicePixelRatio || 1) * stageScale));
+  if(Math.abs(want - curRatio) < .01) return; curRatio = want;
+  renderer.setPixelRatio(want); renderer.setSize(680, 900, false);
+}
+rendererReady = true; applyRatio();
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(2*Math.atan(Math.tan(17*Math.PI/180)*900/670)*180/Math.PI, 680/900, 0.1, 100);
+const flower = new THREE.Group(); scene.add(flower);
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+const clamp01 = x => Math.min(1,Math.max(0,x)), lerp = (a,b,t)=>a+(b-a)*t;
+const ease = t => 1 - Math.pow(1 - clamp01(t), 3);
+
+/* text texture: dense rows of "I’m sorry" clipped to a petal (or leaf) silhouette.
+   a few "I’m sorry mami" chips are painted on top in hot pink so they pop. */
+function makeTex(pal, leaf){
+  const S = MOBILE ? 2 : 3, c = document.createElement('canvas'); c.width = 256*S; c.height = 384*S;
+  const g = c.getContext('2d'); g.scale(S, S);
+  g.beginPath();
+  if(leaf){
+    g.moveTo(128,382); g.bezierCurveTo(14,300,22,110,128,4); g.bezierCurveTo(234,110,242,300,128,382);
+  } else {
+    g.moveTo(128,382); g.bezierCurveTo(8,300,-8,110,68,26);
+    g.quadraticCurveTo(128,-8,188,26); g.bezierCurveTo(264,110,264,300,128,382);
+  }
+  g.closePath(); g.clip();
+  g.setTransform(1,0,0,1,0,0);
+  g.fillStyle = pal.bg; g.fillRect(0,0,c.width,c.height);
+  const fs = 15, step = 13.4;
+  g.font = 'bold ' + fs + 'px ' + FONT; g.textBaseline = 'top';
+  const chips = [];
+  for(let y = -6; y < c.height + 10; y += step){
+    let x = -rnd()*300; g.fillStyle = pal.fg[(rnd()*pal.fg.length)|0];
+    while(x < c.width){
+      const mami = !leaf && rnd() < .03, t = mami ? MAMI : SORRY, w = g.measureText(t).width;
+      if(mami) chips.push([x, y, w, t]); else g.fillText(t, x, y);
+      x += w + 12;
+    }
+  }
+  for(const [x,y,w,t] of chips){
+    g.fillStyle = HOT; g.fillRect(x-4, y+.5, w+8, fs+2);
+    g.fillStyle = '#fff'; g.fillText(t, x, y);
+  }
+  g.lineWidth = 1.3*S; g.strokeStyle = pal.edge; g.globalAlpha = .75; g.stroke();
+  const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4; return tex;
+}
+const PINK  = {bg:CONFIG.PETAL_BG, fg:CONFIG.PETAL_TEXT, edge:'#ffd6e8'};
+const GREEN = {bg:CONFIG.LEAF_BG, fg:CONFIG.LEAF_TEXT, edge:'#7ff0b0'};
+const pinkTex = [0,1,2,3].map(() => makeTex(PINK, false)), greenTex = makeTex(GREEN, true);
+
+/* a petal is a curved grid whose shape can be re-computed every frame (tulip -> open bloom) */
+function petalGeo(){
+  const geo = new THREE.PlaneGeometry(1,1,8,16), p = geo.attributes.position;
+  geo.userData.u = [...p.array].filter((_,i)=>i%3===0).map(x=>x*2);
+  geo.userData.v = [...p.array].filter((_,i)=>i%3===1).map(y=>y+.5);
+  return geo;
+}
+function shapePetal(geo, P){
+  const p = geo.attributes.position, U = geo.userData.u, V = geo.userData.v;
+  for(let i=0;i<p.count;i++){
+    const u = U[i], v = V[i]; let r = P.r0, h = 0;
+    for(let s=0;s<14;s++){ const t=(s+.5)/14*v, tilt=P.theta+P.curl*t*t; r+=Math.sin(tilt)*P.L*v/14; h+=Math.cos(tilt)*P.L*v/14; }
+    r += P.cup*u*u*P.W*(.3+v);
+    p.setXYZ(i, r, h, -u*P.W);               // -u: text reads left-to-right when seen from outside
+  }
+  p.needsUpdate = true;
+}
+/* two meshes share one set of points: the outer face and the inner face each get
+   the right direction, so the word is never mirrored (inside or outside) */
+function twoSided(geo, tex, color){
+  const back = new THREE.BufferGeometry();
+  back.setAttribute('position', geo.attributes.position); back.setIndex(geo.index);
+  const uv = geo.attributes.uv.array.slice(); for(let i=0;i<uv.length;i+=2) uv[i] = 1 - uv[i];
+  back.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  const o = {map:tex, transparent:true, alphaTest:.5}; if(color) o.color = color;
+  const grp = new THREE.Group();
+  grp.add(new THREE.Mesh(geo,  new THREE.MeshBasicMaterial({...o, side:THREE.FrontSide})));
+  grp.add(new THREE.Mesh(back, new THREE.MeshBasicMaterial({...o, side:THREE.BackSide})));
+  return grp;
+}
+
+/* petals: [count, open{L,W,theta,curl,cup,r0}] and the closed tulip version of each ring */
+const OPEN = [
+  [5, {L:.75,W:.32,theta:.15,curl:.5, cup:.35,r0:.04}],
+  [6, {L:.95,W:.40,theta:.30,curl:.7, cup:.30,r0:.07}],
+  [8, {L:1.12,W:.48,theta:.60,curl:.9, cup:.25,r0:.10}],
+  [10,{L:1.28,W:.56,theta:.95,curl:1.1,cup:.20,r0:.13}],
+  [12,{L:1.40,W:.62,theta:1.35,curl:1.2,cup:.15,r0:.16}]];
+const tulipOf = k => ({L:(1.0+.12*k)*1.15, W:(.30+.03*k)*1.25, theta:.10+.08*k, curl:-.95, cup:-.30, r0:.04+.03*k});
+
+const parts = [];
+function addPart(obj, delay){
+  const grp = new THREE.Group(); grp.add(obj); flower.add(grp); obj.traverse(o => o.frustumCulled = false);
+  parts.push({grp, delay,
+    from:new THREE.Vector3((rnd()-.5)*5,(rnd()-.5)*4,(rnd()-.5)*1.6),
+    q:new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd()*6,rnd()*6,rnd()*6))});
+}
+const petals = [];
+OPEN.forEach(([n,open],k)=>{
+  for(let i=0;i<n;i++){
+    const jit = (rnd()-.5)*.12, geo = petalGeo();
+    const m = twoSided(geo, pinkTex[(i+k)%4], new THREE.Color().setHSL(.9,.3,.72+.06*k));
+    m.rotation.y = i/n*Math.PI*2 + k*.6;
+    petals.push({geo, open, closed:tulipOf(k), jit});
+    addPart(m, .2 + k*.2 + rnd()*.4);
+  }
+});
+function setBloom(o){
+  const keys = ['L','W','theta','curl','cup','r0'];
+  for(const p of petals){
+    const P = {}; keys.forEach(k => P[k] = lerp(p.closed[k], p.open[k], o)); P.theta += p.jit;
+    shapePetal(p.geo, P);
+  }
+}
+setBloom(0);
+
+/* stem + pointed leaves */
+const stemTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = CONFIG.LEAF_BG; g.fillRect(0,0,128,256); g.font = '9px ' + FONT; g.textBaseline = 'top';
+  for(let y = 0; y < 256; y += 9){ g.fillStyle = ['#6fe3a0','#3fbf7a','#a8f0c4'][(rnd()*3)|0]; for(let x = -rnd()*60; x < 128; x += 50) g.fillText(SORRY, x, y); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1,5); return t; })();
+const stemGeo = new THREE.CylinderGeometry(.045,.06,3.0,12,1,true); stemGeo.translate(0,-1.5,0);
+addPart(new THREE.Mesh(stemGeo, new THREE.MeshBasicMaterial({map:stemTex})), .5);
+[[-1.3,0,1.15],[-1.85,Math.PI,1.25],[-2.35,Math.PI/2,.9]].forEach(([y,ry,s],i)=>{
+  const geo = petalGeo(); shapePetal(geo, {L:1.3*s,W:.36*s,theta:.7,curl:.6,cup:.3,r0:.03});
+  const leaf = twoSided(geo, greenTex); leaf.position.y = y; leaf.rotation.y = ry; addPart(leaf, .7 + i*.2);
+});
+
+/* ---------- code panel ---------- */
+const linesEl = null;
+const N = 200, rows = [];
+for(let i=0;i<N-1;i++) rows.push([["say(",'p'],['"'+SORRY+'"','s'],[");",'p']]);
+rows.push([["say(",'p'],['"'+MAMI+'"','hl'],[");",'p']]);
+rows.push([['// '+N+' lines. one flower, go to sleep.','p']]);
+const lens = rows.map(l=>l.reduce((s,[t])=>s+t.length,0)), totalChars = lens.reduce((a,b)=>a+b,0);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let lastN = -1;
+function renderCode(n){
+  if(n === lastN) return; lastN = n;
+  let left = n, li = 0;
+  while(li < lens.length-1 && left >= lens[li]){ left -= lens[li]; li++; }
+  const out = [];
+  for(let i=Math.max(0,li-6); i<=li; i++){
+    let rem = i<li ? 1e9 : left, html = '';
+    for(const [t,c] of rows[i]){ if(rem<=0) break; html += `<span class="${c}">${esc(t.slice(0,rem))}</span>`; rem -= t.length; }
+    out.push(`<span class="ln">${i+1}</span>${html}${i===li?'<span class="cur"></span>':''}`);
+  }
+  linesEl.innerHTML = out.join('\n');
+}
+
+/* ---------- romantic music (Web Audio, generated live, no audio files) ---------- */
+let AC = null, master = null, lp = null, conv = null, musicTimer = null, wantMusic = CONFIG.MUSIC_ON;
+const mtof = m => 440*Math.pow(2, (m-69)/12);
+const CHORDS = [[48,55,59,64],[45,52,55,60],[41,48,52,57],[43,50,55,59]];   // Cmaj7 · Am7 · Fmaj7 · G6, 4s each = 16s loop
+const ARP = [0,1,2,3,2,1,2,1];
+function voice(f, t, dur, type, peak, att, dest){
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(peak, t+att); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  o.connect(g); g.connect(dest); o.start(t); o.stop(t+dur+.05);
+}
+function schedule(t0, dest){
+  CHORDS.forEach((ch, ci) => {
+    const ct = t0 + ci*4;
+    ch.forEach(m => { voice(mtof(m), ct, 4.6, 'triangle', .05, 1.2, dest); voice(mtof(m)*1.003, ct, 4.6, 'sine', .04, 1.2, dest); });
+    ARP.forEach((ix, k) => voice(mtof(ch[ix]+12), ct + k*.5, 1.8, 'sine', .07, .01, dest));
+  });
+}
+function stopMusic(){
+  clearTimeout(musicTimer);
+  if(master){ const m = master, l = lp; m.gain.setTargetAtTime(0, AC.currentTime, .15); setTimeout(() => { m.disconnect(); l.disconnect(); }, 1200); master = null; }
+}
+function startMusic(){
+  if(!AC){
+    AC = new (window.AudioContext || window.webkitAudioContext)(); conv = AC.createConvolver();
+    const n = AC.sampleRate*2.8|0, b = AC.createBuffer(2, n, AC.sampleRate);
+    for(let c = 0; c < 2; c++){ const d = b.getChannelData(c); for(let i = 0; i < n; i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/n, 2.5); }
+    conv.buffer = b; const wet = AC.createGain(); wet.gain.value = .8; conv.connect(wet); wet.connect(AC.destination);
+  }
+  AC.resume(); stopMusic();
+  master = AC.createGain(); master.gain.value = 0; master.gain.setTargetAtTime(.9, AC.currentTime, .5);
+  lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+  master.connect(lp); lp.connect(AC.destination); lp.connect(conv);
+  const run = master;
+  const loop = t => { if(master !== run) return; schedule(t, run); musicTimer = setTimeout(() => loop(t+16), Math.max(0, (t+15-AC.currentTime)*1000)); };
+  loop(AC.currentTime + .05); setLabel();
+}
+const musBtn = document.getElementById('mus');
+function setLabel(){ musBtn.textContent = !wantMusic ? '♪ music off · tap to play' : (AC && AC.state === 'running') ? '♪ music on · tap to mute' : '♪ tap anywhere to start music'; }
+musBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  if(!unlocked){ unlocked = true; wantMusic = true; t0 = performance.now(); startMusic(); return; }
+  if(wantMusic && AC && AC.state === 'running'){            // music on -> PAUSE it
+    wantMusic = false; AC.suspend().then(setLabel); setLabel();
+  } else {                                                    // music off -> PLAY again
+    wantMusic = true;
+    if(master) AC.resume().then(setLabel); else startMusic();
+    setLabel();
+  }
+});
+/* autoplay: try to start the music the moment the page loads. If the browser blocks it,
+   the very first tap / key press / click anywhere starts it (and restarts the animation so they match). */
+let unlocked = false;
+const unlock = e => { if(e && musBtn.contains(e.target)) return; if(unlocked || !wantMusic) return; unlocked = true; unlockedNow = true; setTimeout(() => unlockedNow = false, 600); t0 = performance.now(); startMusic(); };
+['pointerdown','touchstart','keydown','click'].forEach(ev => document.addEventListener(ev, unlock, {passive:true}));
+try{
+  if(wantMusic) startMusic(); else { AC = new (window.AudioContext || window.webkitAudioContext)(); }
+  AC.onstatechange = setLabel;
+  setTimeout(() => { if(AC.state === 'running') unlocked = true; setLabel(); }, 500);
+}catch(e){ console.error(e); }
+setLabel();
+
+/* caption letters: each one bobs slightly, in a wave */
+document.querySelectorAll('.cap').forEach(el => {
+  let i = 0;
+  const walk = n => [...n.childNodes].forEach(c => {
+    if(c.nodeType === 3){
+      const f = document.createDocumentFragment();
+      for(const ch of c.textContent){ const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch === ' ' ? '\u00a0' : ch; s.style.animationDelay = (-i*.2) + 's'; i++; f.appendChild(s); }
+      c.replaceWith(f);
+    } else if(c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+  });
+  walk(el);
+});
+
+/* ---------- timeline ---------- */
+const countEl = document.getElementById('count');
+const ident = new THREE.Quaternion(), tmpQ = new THREE.Quaternion(), zero = new THREE.Vector3();
+let t0 = performance.now(), lastO = -1, rot = 0, lastT = 0;
+/* tap / click = pause or resume the visuals (the music is never touched, so it keeps playing).
+   zooming in / out does NOT pause anything. */
+let paused = false, pauseStart = 0, unlockedNow = false;
+function setPaused(p){
+  if(p === paused) return; paused = p;
+  stage.classList.toggle('paused', p);
+  if(p) pauseStart = performance.now(); else t0 += performance.now() - pauseStart;
+}
+stage.addEventListener('click', () => { if(unlockedNow){ unlockedNow = false; return; } setPaused(!paused); });
+
+const KF = [[0,7.8,.2,.9],[1.8,7.8,.2,.9],[3.9,5.0,.55,.9],[5.4,6.2,.7,1.5],[8,6.3,.5,1.5],[13.6,6.6,.2,1.5],[16,7.3,-.3,1.6]]; // [t, camera z, look-at y, camera y]
+const DY = 1.25, DZ = .5, LY = .1, LZ = -.9;   // close-up: hover over the centre, look at the petals
+function camKF(t){
+  for(let i=0;i<KF.length-1;i++){ const a=KF[i], b=KF[i+1];
+    if(t <= b[0]){ const u = clamp01((t-a[0])/(b[0]-a[0])), s = u*u*(3-2*u); return [lerp(a[1],b[1],s), lerp(a[2],b[2],s), lerp(a[3],b[3],s)]; } }
+  return KF[KF.length-1].slice(1);
+}
+
+/* ---------- cute pixel tulips drifting + swaying in the background ---------- */
+const PXC = document.getElementById('px'), pg = PXC.getContext('2d'), PW = 170, PH = 225;
+const SPR = [
+  '.P...P...P.',
+  '.PP.PPP.PP.',
+  '.PPPPPPPPP.',
+  '.PLLPPPPpP.',
+  '.PLPPPPPpP.',
+  '..PPPPPpp..',
+  '...PPPPp...',
+  '.....g.....',
+  '.....g.....',
+  '.....g.....',
+  '..G..g.....',
+  '..GG.g.....',
+  '...GGg.....',
+  '.....gGG...',
+  '.....g.GG..',
+  '.....g.....',
+  '.....g.....'];
+const TPAL = [  // [main, shade, light]
+  ['#ff6fa8','#c93a7a','#ffc2da'], ['#ff2f7d','#b01457','#ff9cc0'],
+  ['#c58bff','#8a45d8','#eadbff'], ['#ffd0e4','#e08fb3','#ffffff'], ['#ff9ad0','#d4509a','#ffe0f0']];
+let ps = 12345; const prnd = () => (ps = (ps*16807) % 2147483647) / 2147483647;   // own random: doesn't disturb the main flower
+const NT = MOBILE ? Math.min(10, CONFIG.TULIP_COUNT) : CONFIG.TULIP_COUNT, LANE = (PW - 24) / NT;                    // tulips are spread over equal lanes, left edge to right edge
+const laneX = i => 2 + i*LANE + prnd()*Math.max(0, LANE - 10);
+const tulips = Array.from({length: NT}, (_, i) => ({
+  lane: i, x: laneX(i), y: prnd()*(PH+40), s: prnd() < .45 ? 2 : 1,
+  vy: -(3 + prnd()*5),                 // pixels per second, floats upward
+  ph: prnd()*6.28, sp: .7 + prnd()*.8, amp: 1.5 + prnd()*2.5,
+  pal: TPAL[i % TPAL.length]}));
+const sparks = Array.from({length: 22}, () => ({x: prnd()*PW|0, y: prnd()*PH|0, ph: prnd()*6.28, sp: 1 + prnd()*2}));
+pg.imageSmoothingEnabled = false;
+const SCOL = {P:0, p:1, L:2};
+for(const T of tulips){                                      // draw each tulip ONCE into its own tiny canvas
+  const c = document.createElement('canvas'); c.width = 11*T.s; c.height = SPR.length*T.s;
+  const g = c.getContext('2d');
+  SPR.forEach((row, r) => [...row].forEach((ch, x) => {
+    if(ch === '.') return;
+    g.fillStyle = ch in SCOL ? T.pal[SCOL[ch]] : ch === 'G' ? '#4fd58a' : '#2fa866';
+    g.fillRect(x*T.s, r*T.s, T.s, T.s);
+  }));
+  T.img = c;
+}
+let pxT = 0, lastNow = 0;
+function drawPixels(now){
+  const dt = (now - lastNow)/1000;
+  if(dt < 1/30) return;                                      // pixel layer runs at 30fps, saves work
+  lastNow = now; const d = Math.min(.1, dt); pxT += d;
+  pg.clearRect(0, 0, PW, PH);
+  for(const k of sparks){
+    const a = .5 + .5*Math.sin(pxT*k.sp + k.ph); if(a < .55) continue;
+    pg.fillStyle = a > .85 ? '#ffffff' : '#ffb0d0';
+    pg.fillRect(k.x, k.y, 1, 1);
+    if(a > .85){ pg.fillRect(k.x-1, k.y, 1, 1); pg.fillRect(k.x+1, k.y, 1, 1); pg.fillRect(k.x, k.y-1, 1, 1); pg.fillRect(k.x, k.y+1, 1, 1); }
+  }
+  const n = SPR.length;
+  for(const T of tulips){
+    T.y += T.vy*d;
+    if(T.y + n*T.s < 0){ T.y = PH + 6; T.x = laneX(T.lane); }
+    if(T.y > PH) continue;                                   // off screen, skip drawing
+    const sw = Math.sin(pxT*T.sp + T.ph) * T.amp, w = 11*T.s, x0 = Math.round(T.x), y0 = Math.round(T.y);
+    for(let r = 0; r < n; r++){
+      const k = (n-1-r)/(n-1), dx = Math.round(sw*k*k) * T.s;
+      pg.drawImage(T.img, 0, r*T.s, w, T.s, x0 + dx, y0 + r*T.s, w, T.s);
+    }
+  }
+}
+let lastR = 0, accT = 0, accN = 0, badWin = 0, lastCount = -1;
+function frame(now){
+  if(paused){ lastNow = now; lastR = now; accT = accN = 0; requestAnimationFrame(frame); return; }
+  const fdt = now - lastR;
+  if(fdt < 12){ requestAnimationFrame(frame); return; }         // cap at ~60fps on 90 / 120 / 144Hz screens
+  lastR = now;
+  /* auto-quality: if the average frame is slow for 2 seconds in a row, drop to a lighter step (never goes back up, so no flicker) */
+  if(fdt < 250){ accT += fdt; accN++; }
+  if(accT >= 1500){
+    const avg = accT/accN; accT = accN = 0;
+    if(now > 3500 && avg > 24){ if(++badWin >= 2 && qLevel < QCAP.length-1){ qLevel++; applyRatio(); badWin = 0; } } else badWin = 0;
+  }
+  drawPixels(now);
+  const t = ((now - t0)/1000) % DURATION;
+
+  // 0-3.5s: streaks of text fly in and snap together into a closed tulip
+  for(const p of parts){
+    const e = ease((t - p.delay - 1.2)/1.8), es = Math.pow(e, 5);
+    p.grp.position.lerpVectors(p.from, zero, e);
+    tmpQ.copy(p.q).slerp(ident, e); p.grp.quaternion.copy(tmpQ);
+    p.grp.scale.set(1+(1-es)*2.5, Math.max(.03,1-(1-es)*.95), 1);
+    p.grp.visible = t > p.delay + 1.2 - .01;
+  }
+
+  // 4.2-7s: the tulip opens into a full bloom
+  const o = ease((t-4.2)/2.8);
+  if(o !== lastO){ setBloom(o); lastO = o; }
+
+  // counter hits 22,000 by ~3.5s
+  const cp = clamp01((t-1.0)/2.5);
+  const cnt = Math.floor(TOTAL*cp); if(cnt !== lastCount){ lastCount = cnt; countEl.textContent = cnt.toLocaleString('en-US'); }   // only touch the page when the number changes
+  
+
+  // camera: wide -> tilt while opening -> dive into petals -> pull back
+  const dive = ease((t-7.6)/2.0) - ease((t-12.6)/2.0);
+  
+  const dt = Math.max(0, t - lastT); lastT = t; rot += dt*.45*(1 - .88*dive); flower.rotation.y = rot;
+  flower.rotation.x = .4*Math.sin(Math.PI*clamp01((t-4.2)/3));
+  const [cz, cl, cy] = camKF(t);
+  camera.position.set(0, lerp(cy,DY,dive), lerp(cz,DZ,dive));
+  camera.lookAt(0, lerp(cl,LY,dive), lerp(0,LZ,dive));
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
